@@ -131,6 +131,25 @@ html{scroll-padding-top:58px}body::after{display:none}.rv{transform:translateY(1
 footer{padding:44px 5vw 90px}.fcta{padding-bottom:28px}.fcta h3{font-size:30px}.fcols{padding:28px 0;gap:22px}footer b{font-size:22px}
 .pw{padding:16px 5vw 50px}.crumb{font-size:10px;margin-bottom:14px}.gal>.gm{aspect-ratio:5/4}.gt{gap:8px}.pinfo h1{font-size:32px}.pr.big{font-size:26px}.ld{font-size:16px;margin:12px 0 16px}.fe li{font-size:15px;padding:9px 0 9px 24px}.acc{margin-top:34px}.acc summary{font-size:20px;padding:12px 0}.rh{font-size:28px;margin:44px 0 16px}
 .ct{font-size:34px}.cs{font-size:15px;margin-bottom:18px}#cpage{padding-top:70px}}
+</style><style>
+.note{margin:0 0 28px}
+@media(max-width:900px){
+body{font-size:16px}.nav.sc{background:var(--iv)}.enq{padding:6px 10px;font-size:10px}
+.hero{padding:70px 0 0;min-height:0;gap:0}.hero::after{display:none}
+.hero-in{order:1;width:100%;padding:22px 6vw 4px}.hero h1{font-size:clamp(32px,9.4vw,42px);line-height:1.04}
+.hero .lead{font-size:15px;line-height:1.65;margin:16px 0 24px;max-width:100%}
+.cta{flex-direction:column;align-items:stretch;gap:12px}.cta .btn{justify-content:center}.hero .btn.ghost{border:0;border-bottom:1px solid rgba(255,255,255,.45);padding:10px 0;font-size:11px}
+#gl{position:relative;inset:auto;order:2;width:100%;height:clamp(300px,50svh,440px);margin-top:6px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%);mask-image:linear-gradient(180deg,transparent 0,#000 16%)}
+.sec{padding:64px 6vw}.sec>.eyebrow{margin-bottom:24px}h2{font-size:clamp(28px,8vw,36px);line-height:1.1;margin-bottom:26px}
+.tile{height:84px}
+.cb{margin-bottom:44px}.cbh{margin-bottom:16px;gap:10px}.cbh h3{font-size:30px}
+.cbg{display:block;overflow:visible;scroll-snap-type:none}.cbg .card{display:grid;grid-template-columns:112px 1fr;flex:none;align-items:stretch}
+.cbg .card .art{aspect-ratio:auto;height:100%;min-height:116px;border-bottom:0;border-right:1px solid var(--ink)}.cbg .card .art svg{width:60%}
+.cbg .card .in{padding:14px;display:flex;flex-direction:column;justify-content:center}.cbg .card h4{font-size:19px;margin:4px 0 6px}.cbg .tag{left:8px;top:8px}.cbg .heart{top:8px;right:8px}
+.feat{display:grid;grid-template-columns:1fr 1fr;overflow:visible;gap:0}.feat .card{flex:none}.feat .card:nth-child(n+5){display:none}
+.card .art{aspect-ratio:1}.card .in{padding:12px 14px 14px}.tabs{flex-wrap:wrap;overflow:visible}
+.wy{gap:34px}.tl{gap:30px}.qs{padding:32px 24px}.faq summary{padding:14px 0}.fcols{gap:28px}
+.pw{padding:20px 6vw 60px}.mbar a{padding:14px 0;font-size:11px}}
 </style></head><body>
 <header class="nav" id="nav"><a class="logo" href="#top"><b>SAIFEE</b><small>SANITARYWARE</small></a><nav><a href="#collections">Collections</a><a href="#catalog">Catalog</a><a href="#why">Why Saifee</a><a href="#visit">Visit</a></nav><button class="enq" id="enqBtn">Enquiry list <i id="cnt">0</i></button></header>
 <main id="top">
@@ -253,7 +272,7 @@ const rim=new THREE.DirectionalLight(0x6f8fff,2);rim.position.set(5,5,-6);S.add(
 const gl=new THREE.PointLight(0xe4b86a,12,10,2);gl.position.set(1,2.5,1);S.add(gl);
 // layout, input, loop
 let R0=9.5,mx=0,my=0,smx=0,smy=0,TT=rm?10:0,last=0,raf=0;
-let lw=0,lh=0;const size=()=>{const w=hero.clientWidth,h=hero.clientHeight,a=w/h;if(!w||!h||(lw&&Math.abs(w-lw)<2&&Math.abs(h-lh)<140))return;lw=w;lh=h;R.setSize(w,h,false);cam.aspect=a;R0=9.5*(a<1?Math.min(1.7,1/(a*1.1)):1);a>1.1?cam.setViewOffset(w,h,-w*.2,0,w,h):cam.setViewOffset(w,h,0,-h*.26,w,h);if(rm)draw(0)};
+let lw=0,lh=0;const size=()=>{const w=cv.clientWidth,h=cv.clientHeight,a=w/h;if(!w||!h||(lw&&Math.abs(w-lw)<2&&Math.abs(h-lh)<140))return;lw=w;lh=h;R.setSize(w,h,false);cam.aspect=a;R0=9.5*(a<1?Math.min(1.7,1/(a*1.1)):1);a>1.1?cam.setViewOffset(w,h,-w*.2,0,w,h):cam.clearViewOffset();if(rm)draw(0)};
 const ez=x=>1-Math.pow(1-x,3),cl=(x,a,b)=>Math.min(b,Math.max(a,x));
 function draw(dt){TT+=dt;const e=ez(cl(TT/3,0,1)),gr=ez(cl((TT-1.2)/1.1,0,1)),rw=cl((gr-.9)/.1,0,1);
 smx+=(mx-smx)*.04;smy+=(my-smy)*.04;const ang=.2+Math.sin(TT*.2)*.1+smx*.12,rd=R0*(1+.5*(1-e));
